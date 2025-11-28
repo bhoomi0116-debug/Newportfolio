@@ -1,0 +1,631 @@
+/* --- Basic Setup & Variables --- */
+:root {
+    --primary-color: #a0a0a0;   /* Medium Gray for text */
+    --secondary-color: #e0e0e0; /* Light Gray for main text */
+    --accent-color: #ffb5a7;    /* Peach */
+    --background-color: #121212;/* Near Black */
+    --text-color: #e0e0e0;      /* Main text color */
+    --card-bg: #1e1e1e;         /* Dark Gray for cards */
+    /* New variable for the moving background gradient */
+    --moving-bg-color: rgba(255, 181, 167, 0.1);
+}
+
+/* --- Light Theme Variables --- */
+body.light-theme {
+    --primary-color: #6c757d;   /* Medium Gray for text */
+    --secondary-color: #495057; /* Darker Gray for main text */
+    --accent-color: #d97c6a;    /* A slightly deeper Peach for contrast */
+    --background-color: #f8f9fa;/* Very Light Gray */
+    --text-color: #212529;      /* Near Black */
+    --card-bg: #ffffff;         /* White for cards */
+    --cta-text-color: #ffffff;  /* Text on CTA button */
+    /* New variable for the moving background gradient */
+    --moving-bg-color: rgba(217, 124, 106, 0.1);
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    color: var(--text-color);
+    line-height: 1.6;
+    position: relative; /* Needed for the ::before pseudo-element */
+    background-color: var(--background-color);
+
+    /* Subtle grid background pattern */
+    background-image:
+        linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+/* --- Moving Background --- */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, var(--moving-bg-color), transparent 35%);
+    z-index: -2; /* Place it behind the body's grid pattern */
+    animation: moveBackground 25s linear infinite;
+}
+
+@keyframes moveBackground {
+    0% {
+        transform: translate(-25%, -25%);
+    }
+    50% {
+        transform: translate(-75%, -75%);
+    }
+    100% {
+        transform: translate(-25%, -25%);
+    }
+}
+
+/* --- Hearts Background --- */
+#hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none; /* Make sure it's not interactive */
+    z-index: 0; /* In front of body background, behind main content */
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px; /* Start off-screen */
+    width: 20px;
+    height: 20px;
+    background-color: var(--accent-color);
+    opacity: 0.3;
+    transform: rotate(-45deg);
+    animation: floatHeart linear infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+}
+
+.heart::after {
+    left: 10px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* --- Header & Navigation --- */
+header {
+    background-color: var(--card-bg);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Keep left padding, remove right padding */
+    padding: 1rem 0 1rem 2rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-family: 'Roboto Mono', monospace;
+    font-weight: 700;
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px; /* Pill shape */
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--cta-text-color, #121212);
+    background-color: var(--accent-color);
+}
+
+/* --- Theme Toggle Button --- */
+#theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1001; /* Above header */
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+    padding: 0.5rem;
+}
+
+#theme-toggle:hover {
+    color: var(--accent-color);
+}
+
+/* Icon visibility */
+#theme-toggle .fa-sun {
+    display: none;
+}
+
+.light-theme #theme-toggle .fa-sun {
+    display: inline-block;
+}
+
+.light-theme #theme-toggle .fa-moon {
+    display: none;
+}
+
+
+/* --- Sections --- */
+section {
+    padding: 4rem 0;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--text-color);
+}
+
+/* --- Animation for Hearts --- */
+@keyframes floatHeart {
+    from {
+        transform: translateY(0) rotate(-45deg);
+        opacity: 0.3;
+    }
+    to {
+        transform: translateY(-110vh) rotate(-45deg); /* Move up past the top of the screen */
+        opacity: 0;
+    }
+}
+/* --- Animation Keyframes --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Hero Section --- */
+.hero {
+    background-color: var(--card-bg);
+    text-align: center;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.hero .subtitle {
+    font-size: 1.25rem;
+    color: var(--secondary-color);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeIn 0.8s 0.3s ease-out forwards; /* Starts 0.3s after h1 */
+}
+
+.hero .subtitle #college-name {
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.hero .subtitle #college-name.highlight {
+    color: var(--accent-color);
+}
+.cta-button {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: var(--cta-text-color, #121212); /* Use variable, fallback to dark text */
+    padding: 0.8rem 2rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    animation: fadeIn 0.8s 0.6s ease-out forwards; /* Starts 0.6s after h1 */
+}
+
+.cta-button:hover {
+    filter: brightness(1.1);
+}
+
+/* --- Projects Section --- */
+#projects {
+    background-color: var(--background-color);
+    overflow-x: hidden; /* Prevents scrollbars during animation */
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    perspective: 1000px; /* Creates the 3D space for the tilt effect */
+    gap: 2rem;
+}
+
+.project-card {
+    background-color: var(--card-bg);
+    border-radius: 4px;
+    border: 1px solid transparent;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+    overflow: hidden;
+    /* Set initial state for scroll animation */
+    opacity: 0;
+    transform: translateY(30px) rotateX(0) rotateY(0); /* Add rotate properties */
+    transform-style: preserve-3d; /* Important for 3D effect on children */
+    transition: opacity 0.6s ease-out, transform 0.2s ease-out, box-shadow 0.3s ease;
+}
+
+.project-card.visible {
+    opacity: 1;
+    transform: translateY(0) rotateX(0) rotateY(0);
+}
+
+.project-card:hover {
+    /* The transform is now handled by JS, but we can keep the shadow */
+    box-shadow: 0 10px 15px rgba(0,0,0,0.7);
+    border-color: var(--accent-color);
+}
+
+.project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+/* Give inner elements a 3D position */
+.project-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.4rem;
+    margin: 1.5rem 1.5rem 0.5rem;
+    transform: translateZ(40px);
+}
+
+.project-card p {
+    margin: 0 1.5rem 1.5rem;
+    color: var(--secondary-color);
+    transform: translateZ(30px);
+}
+
+.project-links {
+    margin: 0 1.5rem 1.5rem;
+    display: flex;
+    gap: 1rem;
+    transform: translateZ(20px);
+}
+
+.project-links a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.project-links a:hover {
+    text-decoration: underline;
+}
+
+/* --- Skills Section --- */
+#skills {
+    background-color: var(--background-color);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    perspective: 1000px; /* For 3D tilt */
+    gap: 1.5rem;
+}
+
+.skill-card {
+    background-color: var(--card-bg);
+    border-radius: 4px;
+    padding: 2rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+    border: 1px solid transparent;
+    opacity: 0;
+    transform: translateY(30px) rotateX(0) rotateY(0);
+    transform-style: preserve-3d;
+    transition: opacity 0.6s ease-out, transform 0.2s ease-out, box-shadow 0.3s ease;
+}
+
+.skill-card.visible {
+    opacity: 1;
+    transform: translateY(0) rotateX(0) rotateY(0);
+}
+
+.skill-card:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.7);
+}
+
+/* --- Gallery Section --- */
+#gallery {
+    background-color: var(--card-bg);
+}
+
+.gallery-grid {
+    column-count: 3;
+    column-gap: 1rem;
+}
+
+.gallery-item {
+    margin-bottom: 1rem;
+    break-inside: avoid; /* Prevents images from breaking across columns */
+    overflow: hidden;
+    border-radius: 4px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.gallery-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* --- Contact Section --- */
+#contact {
+    background-color: var(--card-bg);
+    text-align: center;
+}
+
+#contact form {
+    max-width: 600px;
+    margin: 2rem auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#form-container {
+    position: relative;
+}
+
+.success-toast {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--card-bg);
+    color: var(--accent-color);
+    padding: 2rem;
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.success-toast.show {
+    opacity: 1;
+}
+
+#contact input,
+#contact textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #333;
+    border-radius: 5px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+#contact button {
+    border: none;
+    align-self: center;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: transparent;
+    color: var(--primary-color);
+    text-align: center;
+    padding: 2rem 0;
+}
+
+/* --- Social Links in Footer --- */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.social-links a {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--accent-color);
+    transform: translateY(-3px);
+}
+
+/* --- Custom Cursor --- */
+body {
+    cursor: none; /* Hide the default cursor */
+}
+
+.custom-cursor {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%); /* Center the cursor on the mouse pointer */
+    transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease, clip-path 0.3s ease;
+    mix-blend-mode: difference; /* Creates a nice effect on different colors */
+}
+
+.custom-cursor.hover {
+    width: 50px;
+    height: 50px;
+    background-color: var(--accent-color);
+    mix-blend-mode: normal; /* So the color is solid on hover */
+}
+
+/* A smaller dot inside the cursor for more detail */
+.custom-cursor::before {
+    content: '';
+    position: absolute;
+    /* This will be the inner dot, which is already handled by .trail-dot */
+}
+
+/* --- Cursor Trail --- */
+.trail-dot {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998; /* Lower than the main cursor */
+    /* Center the dot */
+    transform-origin: 50% 50%;
+    /* Use a different blend mode that works well with trails */
+    mix-blend-mode: screen;
+    transition: width 0.3s ease, height 0.3s ease, border-radius 0.3s ease, clip-path 0.3s ease;
+}
+
+.trail-dot.star {
+    width: 20px;
+    height: 20px;
+    border-radius: 0;
+    background-color: var(--accent-color);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* --- Lightbox --- */
+.lightbox {
+    position: fixed;
+    z-index: 10000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(18, 18, 18, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-content {
+    max-width: 90vw;
+    max-height: 85vh;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.lightbox.active .lightbox-content {
+    transform: scale(1);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: var(--accent-color);
+    font-size: 40px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.lightbox-close:hover {
+    color: #fff;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .nav-links {
+        display: none; /* Simple hide for mobile, can be replaced with a hamburger menu */
+    }
+    
+    section h2 {
+        font-size: 2rem;
+    }
+
+    .gallery-grid {
+        column-count: 2;
+    }
+
+    #theme-toggle {
+        display: none; /* Hide toggle if nav is hidden */
+    }
+}
+
